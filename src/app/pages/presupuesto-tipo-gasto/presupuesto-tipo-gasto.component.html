@@ -1,0 +1,103 @@
+<div class="view-wrapper list-page crm-contact-list">
+  <dx-data-grid
+    class="grid theme-dependent"
+    noDataText=""
+    height="100%"
+    [dataSource]="dataSource"
+    [allowColumnReordering]="true"
+    [focusedRowEnabled]="true"
+    [showBorders]="true"
+    [(focusedRowKey)]="userId"
+    (onExporting)="onExporting($event)"
+  >
+    <dxo-load-panel [showPane]="false"></dxo-load-panel>
+    <dxo-scrolling mode="virtual"></dxo-scrolling>
+    <dxo-selection
+      selectAllMode="allPages"
+      showCheckBoxesMode="always"
+      mode="multiple"
+    ></dxo-selection>
+    <dxo-sorting mode="multiple"></dxo-sorting>
+    <dxo-header-filter [visible]="true"></dxo-header-filter>
+    <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+    <dxo-search-panel
+      [visible]="true"
+      placeholder="Buscar..."
+    ></dxo-search-panel>
+    <dxo-export
+      [enabled]="true"
+      [allowExportSelectedData]="true"
+      [formats]="['xlsx', 'pdf']"
+    >
+    </dxo-export>
+
+    <dxo-toolbar>
+      <dxi-item location="before">
+        <div class="grid-header">Presupuesto</div>
+      </dxi-item>
+      <dxi-item location="after" locateInMenu="auto">
+        <dx-button
+          text="Agregar Presupuesto por Tipo de Gasto"
+          icon="plus"
+          type="default"
+          stylingMode="contained"
+          (onClick)="addContact()"
+        ></dx-button>
+      </dxi-item>
+      <dxi-item
+        location="after"
+        locateInMenu="auto"
+        showText="inMenu"
+        widget="dxButton"
+        [options]="{
+          text: 'Refresh',
+          icon: 'refresh',
+          onClick: refresh,
+          stylingMode: 'text'
+        }"
+      ></dxi-item>
+      <dxi-item location="after" locateInMenu="auto">
+        <div class="separator"></div>
+      </dxi-item>
+      <dxi-item name="exportButton"></dxi-item>
+      <dxi-item location="after" locateInMenu="auto">
+        <div class="separator"></div>
+      </dxi-item>
+      <dxi-item name="columnChooserButton" locateInMenu="auto"></dxi-item>
+      <dxi-item name="searchPanel" locateInMenu="auto"></dxi-item>
+    </dxo-toolbar>
+    <dxi-column
+      dataField="id"
+      caption="Id"
+      [hidingPriority]="1"
+    ></dxi-column>
+    <dxi-column
+      dataField="tipoGastoNombre"
+      caption="Tipo de Gasto"
+      [hidingPriority]="3"
+    ></dxi-column>
+    <dxi-column
+      dataField="monto"
+      caption="Monto"
+      alignment="left"
+      [format]="{ type: 'currency', currency: 'COP' }"
+      [hidingPriority]="4"
+    ></dxi-column>
+    <dxi-column
+      dataField="montoEjecutado"
+      caption="Monto Ejecutado"
+      alignment="left"
+      [format]="{ type: 'currency', currency: 'COP' }"
+      [hidingPriority]="5"
+    ></dxi-column>
+    <dxi-column
+      dataField="anioMes"
+      caption="Año-Mes"
+      [hidingPriority]="6"
+    ></dxi-column>
+  </dx-data-grid>
+
+  <form-popup [(visible)]="isAddContactPopupOpened" (save)= "onClickSaveNewContact()" titleText="Nuevo Tipo de Gasto">
+    <app-form-new-presupuesto></app-form-new-presupuesto>
+  </form-popup>
+</div>

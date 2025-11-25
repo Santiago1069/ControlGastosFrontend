@@ -23,6 +23,7 @@ import { AppResetPasswordComponent } from './pages/reset-password-form/reset-pas
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
 import { TiposGastoComponent } from './pages/tipos-gasto/tipos-gasto.component';
 import { FondoMonetarioComponent } from './pages/fondo-monetario/fondo-monetario.component';
+import { PresupuestoTipoGastoComponent } from './pages/presupuesto-tipo-gasto/presupuesto-tipo-gasto.component';
 
 export const routes: Routes = [
   {
@@ -123,15 +124,24 @@ export const routes: Routes = [
         component: UserProfileComponent
       },
 
+
+
+
+
+
       {  
         path: 'tipos-gasto',
         component: TiposGastoComponent,
         canActivate: [AuthGuardService],
       },
-
       {  
         path: 'fondo-monetario',
         component: FondoMonetarioComponent,
+        canActivate: [AuthGuardService],
+      },
+      {  
+        path: 'presupuesto-tipo-gasto',
+        component: PresupuestoTipoGastoComponent,
         canActivate: [AuthGuardService],
       },
       

@@ -15,8 +15,14 @@
         </dxi-item>
         <dxi-item>
             <div *dxTemplate>
-                <dx-number-box label="Tipo" [(value)]="newFondoMonetario.tipo">
-                </dx-number-box>
+                <dx-select-box
+                    label="Tipo"
+                    [(value)]="newFondoMonetario.tipo"
+                    [items]="tiposFondo"
+                    displayExpr="nombre"
+                    valueExpr="id"
+                    placeholder="Seleccione un tipo">
+                </dx-select-box>
             </div>
         </dxi-item>
         <dxi-item>

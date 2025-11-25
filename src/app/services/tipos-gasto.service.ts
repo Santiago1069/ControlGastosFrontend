@@ -17,4 +17,8 @@ export class TiposGastoService {
   createTipoGasto(tipoGasto: { nombre: string; descripcion: string; color?: string }) {
     return this.http.post(`${API_URL}/api/TipoGasto`, tipoGasto);
   }
+
+  getTipoGastoById(id: number) {
+    return this.http.get(`${API_URL}/api/TipoGasto/${id}`);
+  }
 }

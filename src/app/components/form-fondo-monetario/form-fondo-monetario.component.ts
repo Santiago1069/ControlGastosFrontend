@@ -5,6 +5,7 @@ import {
   DxFormModule,
   DxValidatorModule,
   DxNumberBoxModule,
+  DxSelectBoxModule,
 } from 'devextreme-angular';
 import {
   FormTextboxComponent
@@ -20,6 +21,7 @@ import { getSizeQualifier } from 'src/app/services';
       DxValidatorModule,
       FormTextboxComponent,
       DxNumberBoxModule,
+      DxSelectBoxModule,
       CommonModule
   ],
   templateUrl: './form-fondo-monetario.component.html',
@@ -33,6 +35,12 @@ export class FormFondoMonetarioComponent {
       tipo: 0,
       saldoActual: 0
     };
+
+    tiposFondo = [
+      { id: 1, nombre: "Cuenta" },
+      { id: 2, nombre: "Caja Menuda" }
+    ];
+
   
     getSizeQualifier = getSizeQualifier;
   

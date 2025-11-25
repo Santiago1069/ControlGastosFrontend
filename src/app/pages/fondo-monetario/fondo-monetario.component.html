@@ -89,6 +89,8 @@
     <dxi-column
       dataField="saldoActual"
       caption="Saldo Actual"
+      alignment="left"
+      [format]="{ type: 'currency', currency: 'COP' }"
       [hidingPriority]="5"
     ></dxi-column>
   </dx-data-grid>

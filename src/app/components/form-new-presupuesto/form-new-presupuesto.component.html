@@ -1,0 +1,30 @@
+<dx-form class="plain-styled-form" [screenByWidth]="getSizeQualifier">
+    <dxi-item itemType="group">
+        <dxo-col-count-by-screen [xs]="1" [sm]="2" [md]="2" [lg]="2"></dxo-col-count-by-screen>
+        <dxi-item>
+            <div *dxTemplate>
+                <dx-select-box label="Tipo" [(value)]="newPresupuesto.tipoGastoId" [items]="tiposGastoList"
+                    displayExpr="nombre" valueExpr="id" placeholder="Seleccione un tipo">
+                </dx-select-box>
+            </div>
+        </dxi-item>
+        <dxi-item>
+            <div *dxTemplate>
+                <dx-number-box label="Monto" [(value)]="newPresupuesto.monto" format="{ type: 'currency', currency: 'COP' }" >
+                </dx-number-box>
+            </div>
+        </dxi-item>
+        <dxi-item>
+            <div *dxTemplate>
+                <dx-number-box label="Monto Ejecutado" [(value)]="newPresupuesto.montoEjecutado" format="{ type: 'currency', currency: 'COP' }">
+                </dx-number-box>
+            </div>
+        </dxi-item>
+        <dxi-item>
+            <div *dxTemplate>
+                <dx-date-box label="Año-Mes" [(value)]="newPresupuesto.anioMes" type="date" displayFormat="yyyy-MM">
+                </dx-date-box>
+            </div>
+        </dxi-item>
+    </dxi-item>
+</dx-form>
