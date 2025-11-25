@@ -124,7 +124,7 @@ export const navigation = [
     items: [
       {
         text: 'Consulta de movimientos',
-        path: '/consulta-movimientos',
+        path: '/movimientos',
       },
       {
         text: 'Gráfico Comparativo',
