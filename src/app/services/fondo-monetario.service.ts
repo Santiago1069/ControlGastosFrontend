@@ -17,5 +17,9 @@ export class FondoMonetarioService {
     createFondoMonetario(fondoMonetario: { nombre: string; tipo: number; descripcion: string; saldoActual: number }) {
         return this.http.post(`${API_URL}/api/FondoMonetario`, fondoMonetario);
     }
+
+    getFondoMonetarioById(id: number) {
+        return this.http.get(`${API_URL}/api/FondoMonetario/${id}`);
+    }
   
 }
