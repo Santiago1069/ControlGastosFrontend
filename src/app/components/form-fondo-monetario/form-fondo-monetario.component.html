@@ -1,0 +1,29 @@
+<dx-form class="plain-styled-form" [screenByWidth]="getSizeQualifier">
+    <dxi-item itemType="group">
+        <dxo-col-count-by-screen [xs]="1" [sm]="2" [md]="2" [lg]="2"></dxo-col-count-by-screen>
+        <dxi-item>
+            <div *dxTemplate>
+                <form-textbox label="Nombre" [(value)]="newFondoMonetario.nombre" [isEditing]="true">
+                </form-textbox>
+            </div>
+        </dxi-item>
+        <dxi-item>
+            <div *dxTemplate>
+                <form-textbox label="Descripción" [(value)]="newFondoMonetario.descripcion" [isEditing]="true">
+                </form-textbox>
+            </div>
+        </dxi-item>
+        <dxi-item>
+            <div *dxTemplate>
+                <dx-number-box label="Tipo" [(value)]="newFondoMonetario.tipo">
+                </dx-number-box>
+            </div>
+        </dxi-item>
+        <dxi-item>
+            <div *dxTemplate>
+                <dx-number-box label="Saldo Actual" [(value)]="newFondoMonetario.saldoActual">
+                </dx-number-box>
+            </div>
+        </dxi-item>
+    </dxi-item>
+</dx-form>
