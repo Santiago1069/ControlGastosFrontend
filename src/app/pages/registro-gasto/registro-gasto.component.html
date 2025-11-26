@@ -1,0 +1,127 @@
+<div class="view-wrapper list-page crm-contact-list">
+
+  <dx-data-grid
+    class="grid theme-dependent"
+    [dataSource]="dataSource"
+    [showBorders]="true"
+    [columnAutoWidth]="true"
+    [rowAlternationEnabled]="true"
+    [allowColumnReordering]="true"
+    [focusedRowEnabled]="true"
+    height="100%"
+    noDataText="No hay registros"
+    [(focusedRowKey)]="userId"
+    (onExporting)="onExporting($event)"
+  >
+
+    <!-- 🔍 BUSCADOR -->
+    <dxo-search-panel [visible]="true" placeholder="Buscar..."></dxo-search-panel>
+
+    <!-- 🔽 FILTRO POR COLUMNAS -->
+    <dxo-header-filter [visible]="true"></dxo-header-filter>
+
+    <!-- 🧰 COLUMN CHOOSER -->
+    <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+
+    <!-- 🔽 ORDEN MULTIPLE -->
+    <dxo-sorting mode="multiple"></dxo-sorting>
+
+    <!-- 🔘 SELECCIÓN MÚLTIPLE -->
+    <dxo-selection
+      mode="multiple"
+      showCheckBoxesMode="always"
+      selectAllMode="allPages"
+    ></dxo-selection>
+
+    <!-- 📤 EXPORTACIÓN -->
+    <dxo-export
+      [enabled]="true"
+      [allowExportSelectedData]="true"
+      [formats]="['xlsx', 'pdf']"
+    ></dxo-export>
+
+    <!-- 🧭 SCROLLING VIRTUAL (mejor rendimiento con muchas filas) -->
+    <dxo-scrolling mode="virtual"></dxo-scrolling>
+
+    <!-- 🔧 TOOLBAR COMO LA SEGUNDA TABLA -->
+    <dxo-toolbar>
+
+      <dxi-item location="before">
+        <div class="grid-header">Registro de Gastos</div>
+      </dxi-item>
+
+      <dxi-item location="after" locateInMenu="auto">
+        <dx-button
+          text="Agregar Gasto"
+          icon="plus"
+          type="default"
+          stylingMode="contained"
+          (onClick)="addContact()"
+        ></dx-button>
+      </dxi-item>
+
+      <dxi-item
+        location="after"
+        locateInMenu="auto"
+        showText="inMenu"
+        widget="dxButton"
+        [options]="{
+          text: 'Refresh',
+          icon: 'refresh',
+          onClick: refresh,
+          stylingMode: 'text'
+        }"
+      ></dxi-item>
+
+      <dxi-item location="after" locateInMenu="auto">
+        <div class="separator"></div>
+      </dxi-item>
+
+      <dxi-item name="exportButton"></dxi-item>
+
+      <dxi-item location="after" locateInMenu="auto">
+        <div class="separator"></div>
+      </dxi-item>
+
+      <dxi-item name="columnChooserButton" locateInMenu="auto"></dxi-item>
+      <dxi-item name="searchPanel" locateInMenu="auto"></dxi-item>
+
+    </dxo-toolbar>
+
+    <!-- ⬇️ COLUMNS -->
+    <dxi-column dataField="fecha" caption="Fecha" sortOrder="desc"></dxi-column>
+
+    <dxi-column dataField="fondoNombre" caption="Fondo Monetario"></dxi-column>
+
+    <dxi-column dataField="observaciones" caption="Descripción"></dxi-column>
+
+    <dxi-column dataField="nombreComercio" caption="Nombre Comercio"></dxi-column>
+    
+    <dxi-column dataField="tipoDocumento" caption="Documento"></dxi-column>
+
+    <!-- 🔽 MASTER-DETAIL -->
+    <dxo-master-detail [enabled]="true" template="detailTemplate"></dxo-master-detail>
+
+    <div *dxTemplate="let data of 'detailTemplate'">
+      <div>
+        <h3>Detalles del Gasto</h3>
+
+        <dx-data-grid
+          [dataSource]="data.data.detalles"
+          [showBorders]="true"
+          [columnAutoWidth]="true"
+        >
+          <dxi-column dataField="tipoGastoId" caption="Tipo Gasto"></dxi-column>
+          <dxi-column dataField="descripcion" caption="Descripción"></dxi-column>
+          <dxi-column
+            dataField="monto"
+            caption="Monto"
+            [format]="{ type: 'currency', currency: 'COP' }"
+          ></dxi-column>
+        </dx-data-grid>
+      </div>
+    </div>
+
+  </dx-data-grid>
+
+</div>

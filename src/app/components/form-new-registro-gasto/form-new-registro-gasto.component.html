@@ -1,0 +1,129 @@
+<dx-scroll-view class="view-wrapper-scroll">
+    <div class="view-wrapper">
+        <dx-toolbar class="toolbar-details theme-dependent">
+            <dxi-item location="before">
+                <dx-button icon="arrowleft" stylingMode="text" (onClick)="navigateBack()">
+                </dx-button>
+            </dxi-item>
+            <dxi-item location="before" [text]="taskName"></dxi-item>
+            <dxi-item location="after">
+                <dx-button text="Guardar Registro de Gasto" icon="plus" type="default" stylingMode="contained"
+                    (onClick)="guardarRegistroGasto()"></dx-button>
+            </dxi-item>
+        </dx-toolbar>
+
+        <div class="panels">
+            <div class="left">
+                <dx-validation-group>
+                    <dx-form *ngIf="task" class="plain-styled-form" [class.view-mode]="!isEditing"
+                        [screenByWidth]="getSizeQualifier">
+
+                        <!-- FECHA -->
+                        <dxi-item>
+                            <div *dxTemplate>
+                                <dx-date-box label="Fecha" [(value)]="newGasto.fecha" type="date">
+                                </dx-date-box>
+                            </div>
+                        </dxi-item>
+
+                        <!-- TIPO -->
+                        <dxi-item>
+                            <div *dxTemplate>
+                                <dx-select-box label="Fondo Monetario" [(value)]="newGasto.fondoMonetarioId"
+                                    [items]="fondosMonetariosList" displayExpr="nombre" valueExpr="id"
+                                    placeholder="Seleccione un tipo">
+                                </dx-select-box>
+                            </div>
+                        </dxi-item>
+
+                        <!-- DESCRIPCIÓN -->
+                        <dxi-item>
+                            <div *dxTemplate>
+                                <dx-text-area label="Descripción" stylingMode="filled" [readOnly]="!isEditing"
+                                    [(value)]="newGasto.observaciones" [elementAttr]="{ class: 'form-editor' }">
+                                </dx-text-area>
+                            </div>
+                        </dxi-item>
+
+                        <!-- COMERCIO -->
+                        <dxi-item cssClass="accent">
+                            <div *dxTemplate>
+                                <form-textbox label="Nombre del Comercio" [(value)]="newGasto.nombreComercio"
+                                    [isEditing]="isEditing"></form-textbox>
+                            </div>
+                        </dxi-item>
+
+                        <dxi-item>
+                            <div *dxTemplate>
+                                <dx-select-box label="Tipo de Documento" [(value)]="newGasto.tipoDocumento"
+                                    [items]="tipoDocumentoOptions" displayExpr="nombre" valueExpr="id"
+                                    placeholder="Seleccione un tipo">
+                                </dx-select-box>
+                            </div>
+                        </dxi-item>
+
+                    </dx-form>
+
+                </dx-validation-group>
+            </div>
+
+            <div class="right theme-dependent">
+                <div class="dx-card details-card">
+                    <dx-tab-panel secondary="secondary" [focusStateEnabled]="false" [showNavButtons]="true"
+                        [deferRendering]="false">
+                        <dxi-item title="Gastos">
+                            <div id="activities-list" [ngClass]="activities ? 'load' : null">
+
+                                <div class="notes">
+                                    <div class="input-content two-columns">
+                                        <dx-select-box label="Tipos de Gasto" [(value)]="detallesGasto.tipoGastoId"
+                                            [items]="tiposGastoList" displayExpr="nombre" valueExpr="id"
+                                            placeholder="Seleccione un tipo">
+                                        </dx-select-box>
+                                        <dx-number-box label="Monto" [(value)]="detallesGasto.monto" format="{ type: 'currency', currency: 'COP' }" >
+                                                </dx-number-box>
+                                         <dx-text-area
+                                            label="Descripción"
+                                            stylingMode="filled"
+                                            [(value)]="detallesGasto.descripcion">
+                                        </dx-text-area>
+
+                                        <dx-toolbar class="full-width">
+                                            <dxi-item location="after" widget="dxButton" [options]="{
+                                                text: 'Agregar Gasto',
+                                                stylingMode: 'contained',
+                                                type: 'default',
+                                                onClick: add
+                                            }">
+                                            </dxi-item>
+                                        </dx-toolbar>
+                                    </div>
+
+                                    <dx-list *ngIf="activities" class="activities-list" [items]="newGasto.detalles"
+                                        [scrollingEnabled]="false">
+                                        <div *dxTemplate="let item of 'item'">
+                                            <div class="activity">
+                                                <div class="name">
+                                                    <span>{{ getTipoGastoNombre(item.tipoGastoId) }}</span>
+                                                    <br>
+                                                    <span class="date">{{ item.descripcion }}</span>
+                                                </div>
+                                                <div class="date" [ngClass]="{ by: showBy }">
+                                                    <span>{{ item.monto | currency:'COP':'symbol':'1.0-2' }}</span>
+                                                </div>
+                                                <card-menu [items]="activityMenuItems"> </card-menu>
+                                            </div>
+                                        </div>
+                                    </dx-list>
+
+                                    <dx-load-panel container="#activities-list" [position]="{ of: '#activities-list' }"
+                                        [visible]="!activities || isLoading" [showPane]="false"></dx-load-panel>
+                                </div>
+                            </div>
+                        </dxi-item>
+                    </dx-tab-panel>
+                </div>
+            </div>
+        </div>
+    </div>
+</dx-scroll-view>

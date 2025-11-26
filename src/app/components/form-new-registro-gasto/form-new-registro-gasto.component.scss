@@ -1,0 +1,145 @@
+@use "../../../variables.scss" as *;
+
+:host {
+  --left-panel-width: 400px;
+
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.dx-toolbar ::ng-deep {
+  margin-bottom: calc(var(--toolbar-margin-bottom) / 2);
+
+  .dx-toolbar-label > div {
+    @include header();
+  }
+}
+
+.view-wrapper {
+  padding-top: var(--content-padding);
+  padding-bottom: 0;
+
+  .panels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+
+    .left {
+      flex: 1 400px;
+      margin-top: 8px;
+    }
+
+    .right {
+      flex: 1 calc(100% - 400px - 20px);
+      margin-top: 8px;
+      min-width: 340px;
+    }
+  }
+}
+
+#activities-list {
+  padding: 10px;
+  min-height: 300px;
+  position: relative;
+  display: block;
+
+  &.load {
+    min-height: auto;
+  }
+}
+
+.activities-list {
+  ::ng-deep & .dx-list-item {
+    margin: 10px 0;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .dx-list-item-content {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .activity {
+    box-shadow: 0 1px 4px 0 #00000026;
+    border-left: 2px solid var(--accent-color);
+    margin-right: 1px;
+    padding: 8px 2px 8px 16px;
+    display: grid;
+    grid-template-columns: 3fr 1fr 0fr;
+    align-items: center;
+
+    .name {
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .date {
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--texteditor-label-color);
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 5px;
+
+      &.by {
+        width: 170px;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .activities-list {
+    .activity {
+      .date {
+        grid-row-start: 2;
+        padding: 0;
+      }
+
+      ::ng-deep .overflow-menu {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+      }
+    }
+  }
+}
+
+
+#task-form {
+  min-height: 250px;
+}
+
+.form-editor {
+  task-priority,
+  task-status {
+    position: absolute;
+    bottom: 0;
+    padding-left: calc(var(--filled-texteditor-input-horizontal-padding) + 3px);
+
+    ::ng-deep {
+      span {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+
+.input-content.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px; /* espacio entre columnas */
+}
+
+.input-content.two-columns .full-width {
+    grid-column: span 2; /* toolbar ocupa todo el ancho */
+}
+
+
+

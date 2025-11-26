@@ -109,7 +109,7 @@ export const navigation = [
       },
       {
         text: 'Registros de gastos',
-        path: '/registros-gastos',
+        path: '/registro-gastos',
       },
       {
         text: 'Depósitos',

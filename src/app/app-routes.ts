@@ -26,6 +26,8 @@ import { FondoMonetarioComponent } from './pages/fondo-monetario/fondo-monetario
 import { PresupuestoTipoGastoComponent } from './pages/presupuesto-tipo-gasto/presupuesto-tipo-gasto.component';
 import { DepositosComponent } from './pages/depositos/depositos.component';
 import { MovimientosComponent } from './pages/movimientos/movimientos.component';
+import { RegistroGastoComponent } from './pages/registro-gasto/registro-gasto.component';
+import { FormNewRegistroGastoComponent } from './components/form-new-registro-gasto/form-new-registro-gasto.component';
 
 export const routes: Routes = [
   {
@@ -154,6 +156,16 @@ export const routes: Routes = [
       {  
         path: 'movimientos',
         component: MovimientosComponent,
+        canActivate: [AuthGuardService],
+      },
+      {  
+        path: 'registro-gastos',
+        component: RegistroGastoComponent,
+        canActivate: [AuthGuardService],
+      },
+      {  
+        path: 'form-new-registro-gasto',
+        component: FormNewRegistroGastoComponent,
         canActivate: [AuthGuardService],
       },
       
